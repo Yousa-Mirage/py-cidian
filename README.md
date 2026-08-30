@@ -22,18 +22,6 @@ dictionary_from_bytes = load_cidian(data, format="qcel")
 The parser preserves source order and does not normalize, sort, or deduplicate
 entries. Pass `format="qcel"` when a path has no useful file extension.
 
-## Development
-
-Install [uv](https://docs.astral.sh/uv/), Rust, and `just`, then run:
-
-```sh
-just sync
-just test
-just ci
-```
-
-The Python package is built with maturin and its native extension uses PyO3.
-
 ## License
 
 MIT
