@@ -1,0 +1,42 @@
+[package]
+name = "py-cidian"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+description = "Python bindings for cidian-rs"
+readme = "README.md"
+homepage = "https://github.com/Yousa-Mirage/py-cidian"
+repository = "https://github.com/Yousa-Mirage/py-cidian"
+license = "MIT"
+include = [
+    "/Cargo.lock",
+    "/Cargo.toml",
+    "/LICENSE",
+    "/README.md",
+    "/pyproject.toml",
+    "/src/**/*.rs",
+    "/src/cidian/*.py",
+    "/src/cidian/*.pyi",
+    "/src/cidian/py.typed",
+]
+
+[lib]
+name = "_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+cidian-core = { package = "cidian-rs", version = "0.1" }
+pyo3 = { version = "0.28.2", features = ["extension-module", "abi3-py310"] }
+
+[lints.clippy]
+expect_used = "deny"
+unwrap_used = "deny"
+
+[lints.rust]
+dead_code = "deny"
+warnings = "deny"
+
+[profile.release]
+codegen-units = 1
+lto = true
