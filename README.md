@@ -7,8 +7,7 @@
 
 </div>
 
-`py-cidian` 读取中文输入法词库，并把不同格式转换成统一、带有类型注解的 Python 数据模型。
-目前支持以下格式：
+`py-cidian` 读取中文输入法词库，并把不同格式转换成统一的 Python 数据模型。目前支持以下格式：
 
 | 格式  | 扩展名   | 来源    |
 | ----- | -------- | ------- |
@@ -18,11 +17,9 @@
 | BDICT | `.bdict` | 百度    |
 | BCD   | `.bcd`   | 百度    |
 
-底层解析由 Rust 库 [`cidian-rs`](https://github.com/Yousa-Mirage/cidian-rs) 完成。解析结果保持词条在
-源文件中的顺序，不会自动规范化、排序或去重。
+底层解析由 Rust 库 [`cidian-rs`](https://github.com/Yousa-Mirage/cidian-rs) 完成。解析结果保持词条在源文件中的顺序，不会自动规范化、排序或去重。
 
-`py-cidian` 与 [`r-cidian`](https://github.com/Yousa-Mirage/r-cidian) 提供相近的数据模型，适合把
-输入法词库转换为中文分词工具可使用的自定义词表。
+`py-cidian` 与 [`r-cidian`](https://github.com/Yousa-Mirage/r-cidian) 提供相近的数据模型，适合把输入法词库转换为中文分词工具可使用的自定义词表。
 
 ## 安装
 
@@ -90,7 +87,7 @@ dictionary = load_cidian(data, format="qcel")
 
 ### 访问词条和元信息
 
-解析结果由不可重新赋值的 `Dictionary`、`Metadata` 和 `Entry` 数据类组成：
+解析结果由 `Dictionary`、`Metadata` 和 `Entry` 数据类组成：
 
 ```python
 metadata = dictionary.metadata
@@ -131,8 +128,8 @@ write_words(dictionary, "words.txt", overwrite=True)
 - 感谢 nopdan 的[输入法词库解析系列文章](https://nopdan.com/series/lexicon/)以及
   [nopdan/rose](https://github.com/nopdan/rose) 蔷薇词库转换库；`cidian-rs` 的开发大量参考了这些资料。
 - 感谢 qinwf/cidian 项目提供开发动机。
-- `py-cidian` 的公开 API 和文档结构参考了
-  [`r-cidian`](https://github.com/Yousa-Mirage/r-cidian)。
+- `py-cidian` 的公开 API 和文档结构参考了 [`r-cidian`](https://github.com/Yousa-Mirage/r-cidian)。
+- Python 绑定使用 [PyO3](https://github.com/PyO3/pyo3) 实现。
 
 ## 许可证
 
