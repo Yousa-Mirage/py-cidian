@@ -23,19 +23,19 @@
 
 ## 安装
 
-使用 uv 从源码安装：
+使用 uv 从 PyPI 安装：
 
 ```sh
-uv add "cidian @ git+https://github.com/Yousa-Mirage/py-cidian.git"
+uv pip install cidian
 ```
 
-也可以克隆仓库后构建 wheel：
+如需从源码构建，可以克隆仓库后生成 wheel：
 
 ```sh
 git clone https://github.com/Yousa-Mirage/py-cidian.git
 cd py-cidian
-uv sync
-uv build
+uv sync --locked
+uv build --no-sources
 ```
 
 从源码构建需要 Rust 1.85 或更高版本。生成的 wheel 使用 Python 3.10+ 稳定 ABI。
