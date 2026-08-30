@@ -3,6 +3,7 @@ name: Build and publish
 on:
   release:
     types: [published]
+  workflow_dispatch:
 
 concurrency:
   group: publish-${{ github.ref }}
@@ -39,6 +40,10 @@ jobs:
             runner: windows-latest
             target: x64
             manylinux: "off"
+          - name: windows-aarch64
+            runner: windows-11-arm
+            target: aarch64
+            manylinux: "off"
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -48,12 +53,12 @@ jobs:
       - name: Install Python
         uses: actions/setup-python@v6
         with:
-          python-version: "3.10"
+          python-version: "3.14"
 
       - name: Build wheel
         uses: PyO3/maturin-action@v1
         with:
-          args: --release --locked --out dist --compatibility pypi -i python3.10
+          args: --release --locked --out dist --compatibility pypi -i python3.14
           manylinux: ${{ matrix.platform.manylinux }}
           target: ${{ matrix.platform.target }}
 
