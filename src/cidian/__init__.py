@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
-from os import PathLike, fspath
+from os import PathLike
 from pathlib import Path
 from typing import Final
 
@@ -60,7 +60,7 @@ def read_cidian(path: str | PathLike[str], *, format: str | None = None) -> Dict
     deduplicated.
     """
 
-    source = Path(fspath(path)).expanduser()
+    source = Path(path).expanduser()
     selected_format = _normalize_format(format, source)
     raw = parse_file(str(source), selected_format)
     raw_metadata = raw["metadata"]
@@ -90,7 +90,7 @@ def write_words(
     if not isinstance(dictionary, Dictionary):
         raise TypeError("dictionary must be a cidian.Dictionary")
 
-    destination = Path(fspath(path)).expanduser()
+    destination = Path(path).expanduser()
     if destination.exists() and not overwrite:
         raise FileExistsError(f"{destination} already exists; pass overwrite=True to replace it")
 
@@ -116,11 +116,11 @@ def _normalize_format(format: str | None, path: Path) -> str:
 
 
 __all__ = [
+    "SUPPORTED_FORMATS",
     "CidianError",
     "Dictionary",
     "Entry",
     "Metadata",
-    "SUPPORTED_FORMATS",
     "cidian_formats",
     "read_cidian",
     "write_words",
