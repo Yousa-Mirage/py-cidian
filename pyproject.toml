@@ -5,7 +5,7 @@ build-backend = "maturin"
 [project]
 name = "cidian"
 version = "0.1.0"
-description = "Python bindings for cidian-rs"
+description = "Fast parser for Chinese input method dictionaries"
 readme = "README.md"
 authors = [
     { name = "Yousa-Mirage", email = "Yousa-Mirage@foxmail.com" }
