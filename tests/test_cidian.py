@@ -8,6 +8,7 @@ from cidian import (
     Entry,
     Metadata,
     cidian_formats,
+    load_cidian,
     read_cidian,
     write_words,
 )
@@ -31,6 +32,16 @@ def test_read_cidian_rejects_an_unknown_extension(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="unsupported dictionary format"):
         read_cidian(source)
+
+
+def test_load_cidian_normalizes_an_explicit_format() -> None:
+    with pytest.raises(CidianError, match="SCEL"):
+        load_cidian(b"", format=".SCEL")
+
+
+def test_load_cidian_rejects_an_unknown_format() -> None:
+    with pytest.raises(ValueError, match="unsupported dictionary format"):
+        load_cidian(b"", format="unknown")
 
 
 def test_write_words_preserves_order_and_refuses_overwrite(tmp_path: Path) -> None:

@@ -6,9 +6,12 @@ from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from os import PathLike
 from pathlib import Path
-from typing import Final
+from typing import TYPE_CHECKING, Final
 
-from ._core import CidianError, parse_file
+from ._core import CidianError, parse_bytes, parse_file
+
+if TYPE_CHECKING:
+    from ._core import _Dictionary
 
 SUPPORTED_FORMATS: Final = ("scel", "qcel", "qpyd", "bdict", "bcd")
 
@@ -62,7 +65,24 @@ def read_cidian(path: str | PathLike[str], *, format: str | None = None) -> Dict
 
     source = Path(path).expanduser()
     selected_format = _normalize_format(format, source)
-    raw = parse_file(str(source), selected_format)
+    return _dictionary_from_raw(parse_file(str(source), selected_format))
+
+
+def load_cidian(data: bytes, *, format: str) -> Dictionary:
+    """Parse a supported dictionary directly from bytes.
+
+    The source order is preserved. Entries are not normalized, sorted, or
+    deduplicated.
+    """
+
+    if not isinstance(data, bytes):
+        raise TypeError("data must be bytes")
+
+    selected_format = _normalize_format_name(format)
+    return _dictionary_from_raw(parse_bytes(data, selected_format))
+
+
+def _dictionary_from_raw(raw: _Dictionary) -> Dictionary:
     raw_metadata = raw["metadata"]
 
     return Dictionary(
@@ -104,10 +124,16 @@ def _normalize_format(format: str | None, path: Path) -> str:
         selected = path.suffix.removeprefix(".").lower()
         if not selected:
             raise ValueError("cannot infer dictionary format from a path without a suffix")
-    elif not isinstance(format, str):
+        return _normalize_format_name(selected)
+
+    return _normalize_format_name(format)
+
+
+def _normalize_format_name(format: str) -> str:
+    if not isinstance(format, str):
         raise TypeError("format must be a string or None")
-    else:
-        selected = format.removeprefix(".").lower()
+
+    selected = format.removeprefix(".").lower()
 
     if selected not in SUPPORTED_FORMATS:
         supported = ", ".join(SUPPORTED_FORMATS)
@@ -122,6 +148,7 @@ __all__ = [
     "Entry",
     "Metadata",
     "cidian_formats",
+    "load_cidian",
     "read_cidian",
     "write_words",
 ]

@@ -24,6 +24,34 @@ fn parse_file(py: Python<'_>, path: &str, format: &str) -> PyResult<Py<PyDict>> 
     }
     .map_err(|error| CidianError::new_err(error.to_string()))?;
 
+    dictionary_to_dict(py, dictionary, format)
+}
+
+/// Parse supported dictionary data and return a Python-friendly data model.
+#[pyfunction]
+fn parse_bytes(py: Python<'_>, data: &[u8], format: &str) -> PyResult<Py<PyDict>> {
+    let dictionary = match format {
+        "scel" => cidian_core::scel::parse(data),
+        "qcel" => cidian_core::qcel::parse(data),
+        "qpyd" => cidian_core::qpyd::parse(data),
+        "bdict" => cidian_core::bdict::parse(data),
+        "bcd" => cidian_core::bcd::parse(data),
+        _ => {
+            return Err(PyValueError::new_err(format!(
+                "unsupported dictionary format {format:?}"
+            )));
+        }
+    }
+    .map_err(|error| CidianError::new_err(error.to_string()))?;
+
+    dictionary_to_dict(py, dictionary, format)
+}
+
+fn dictionary_to_dict(
+    py: Python<'_>,
+    dictionary: cidian_core::Dictionary,
+    format: &str,
+) -> PyResult<Py<PyDict>> {
     let metadata = PyDict::new(py);
     metadata.set_item("name", dictionary.metadata.name)?;
     metadata.set_item("category", dictionary.metadata.category)?;
@@ -54,6 +82,7 @@ fn extra_to_dict(py: Python<'_>, extra: BTreeMap<String, String>) -> PyResult<Py
 #[pymodule]
 fn _core(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add("CidianError", module.py().get_type::<CidianError>())?;
+    module.add_function(wrap_pyfunction!(parse_bytes, module)?)?;
     module.add_function(wrap_pyfunction!(parse_file, module)?)?;
     Ok(())
 }
