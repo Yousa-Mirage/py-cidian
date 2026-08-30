@@ -73,8 +73,7 @@ def read_cidian(path: str | PathLike[str], *, format: str | None = None) -> Dict
             extra=dict(raw_metadata["extra"]),
         ),
         entries=tuple(
-            Entry(word=word, code=tuple(code), weight=weight)
-            for word, code, weight in raw["entries"]
+            Entry(word=word, code=tuple(code), weight=weight) for word, code, weight in raw["entries"]
         ),
         format=raw["format"],
     )
@@ -93,9 +92,7 @@ def write_words(
 
     destination = Path(fspath(path)).expanduser()
     if destination.exists() and not overwrite:
-        raise FileExistsError(
-            f"{destination} already exists; pass overwrite=True to replace it"
-        )
+        raise FileExistsError(f"{destination} already exists; pass overwrite=True to replace it")
 
     words = "\n".join(entry.word for entry in dictionary.entries)
     destination.write_text(f"{words}\n" if words else "", encoding="utf-8")
@@ -106,9 +103,7 @@ def _normalize_format(format: str | None, path: Path) -> str:
     if format is None:
         selected = path.suffix.removeprefix(".").lower()
         if not selected:
-            raise ValueError(
-                "cannot infer dictionary format from a path without a suffix"
-            )
+            raise ValueError("cannot infer dictionary format from a path without a suffix")
     elif not isinstance(format, str):
         raise TypeError("format must be a string or None")
     else:
@@ -116,9 +111,7 @@ def _normalize_format(format: str | None, path: Path) -> str:
 
     if selected not in SUPPORTED_FORMATS:
         supported = ", ".join(SUPPORTED_FORMATS)
-        raise ValueError(
-            f"unsupported dictionary format {selected!r}; expected {supported}"
-        )
+        raise ValueError(f"unsupported dictionary format {selected!r}; expected {supported}")
     return selected
 
 

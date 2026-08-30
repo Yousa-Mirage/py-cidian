@@ -21,7 +21,7 @@ format:
 # Run all static checks.
 check:
     uv run ruff format --check .
-    uv run ruff check .
+    uv run ty check .
     cargo fmt --all --check
     cargo clippy --all-targets --all-features -- -D warnings
 
