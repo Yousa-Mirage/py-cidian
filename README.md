@@ -27,7 +27,7 @@
 使用 uv 从 PyPI 安装：
 
 ```sh
-uv pip install cidian
+uv add cidian
 ```
 
 如需从源码构建，可以克隆仓库后生成 wheel：
