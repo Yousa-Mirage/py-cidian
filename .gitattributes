@@ -1,0 +1,9 @@
+# GitHub Linguist: keep the language bar to the package source (src/).
+
+# Generated files: excluded from language stats and collapsed in diffs.
+Cargo.lock linguist-generated
+uv.lock linguist-generated
+
+# Tests and development tooling: real code, but not part of the package.
+tests/** -linguist-detectable
+justfile -linguist-detectable
