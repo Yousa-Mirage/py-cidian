@@ -73,7 +73,7 @@ dictionary = read_cidian("dictionary.bin", format=".QCEL")
 
 ### 从 bytes 加载
 
-`load_cidian()` 把内存中的 `bytes` 直接交给 Rust 解析，不经过临时文件：
+`load_cidian()` 把内存中的 `bytes`、`bytearray` 或 `memoryview` 直接交给 Rust 解析：
 
 ```python
 from pathlib import Path

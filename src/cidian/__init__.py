@@ -67,18 +67,19 @@ def read_cidian(path: str | PathLike[str], *, format: str | None = None) -> Dict
     return _dictionary_from_raw(parse_bytes(source.read_bytes(), selected_format))
 
 
-def load_cidian(data: bytes, *, format: str) -> Dictionary:
-    """Parse a supported dictionary directly from bytes.
+def load_cidian(data: bytes | bytearray | memoryview, *, format: str) -> Dictionary:
+    """Parse a supported dictionary directly from bytes, a bytearray, or a memoryview.
 
     The source order is preserved. Entries are not normalized, sorted, or
     deduplicated.
     """
 
-    if not isinstance(data, bytes):
-        raise TypeError("data must be bytes")
+    if not isinstance(data, (bytes, bytearray, memoryview)):
+        raise TypeError("data must be bytes, bytearray, or memoryview")
 
     selected_format = _normalize_format_name(format)
-    return _dictionary_from_raw(parse_bytes(data, selected_format))
+    # Copy mutable buffers so they cannot change while the GIL is released.
+    return _dictionary_from_raw(parse_bytes(bytes(data), selected_format))
 
 
 def _dictionary_from_raw(raw: _Dictionary) -> Dictionary:

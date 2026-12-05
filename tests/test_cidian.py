@@ -95,6 +95,19 @@ def test_load_cidian_normalizes_an_explicit_format() -> None:
         load_cidian(b"", format=".SCEL")
 
 
+def test_load_cidian_accepts_bytes_like_buffers() -> None:
+    data = (FIXTURES / "computer.qcel").read_bytes()
+    expected = load_cidian(data, format="qcel")
+
+    assert load_cidian(bytearray(data), format="qcel") == expected
+    assert load_cidian(memoryview(data), format="qcel") == expected
+
+
+def test_load_cidian_rejects_non_buffer_data() -> None:
+    with pytest.raises(TypeError, match="bytes, bytearray, or memoryview"):
+        load_cidian("data", format="qcel")  # ty: ignore[invalid-argument-type]
+
+
 def test_load_cidian_rejects_an_unknown_format() -> None:
     with pytest.raises(ValueError, match="unsupported dictionary format"):
         load_cidian(b"", format="unknown")
