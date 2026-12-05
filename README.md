@@ -20,7 +20,7 @@
 
 底层解析由 Rust 库 [`cidian-rs`](https://github.com/Yousa-Mirage/cidian-rs) 完成。解析结果保持词条在源文件中的顺序，不会自动规范化、排序或去重。
 
-`py-cidian` 与 [`r-cidian`](https://github.com/Yousa-Mirage/r-cidian) 提供相近的数据模型，适合把输入法词库转换为中文分词工具可使用的自定义词表。
+另有 R 语言绑定 [`r-cidian`](https://github.com/Yousa-Mirage/r-cidian)。二者提供相近的数据模型，适合把输入法词库转换为中文分词工具可使用的自定义词表。
 
 ## 安装
 
