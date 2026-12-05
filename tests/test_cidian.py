@@ -125,9 +125,12 @@ def test_write_words_preserves_order_and_refuses_overwrite(tmp_path: Path) -> No
     destination = tmp_path / "words.txt"
 
     assert write_words(dictionary, destination) == destination
-    assert destination.read_text(encoding="utf-8") == "词典\n输入法\n"
+    assert destination.read_bytes() == "词典\n输入法\n".encode()
 
-    with pytest.raises(FileExistsError):
+    destination.write_text("keep", encoding="utf-8")
+    with pytest.raises(FileExistsError, match="overwrite=True"):
         write_words(dictionary, destination)
+    assert destination.read_text(encoding="utf-8") == "keep"
 
     write_words(dictionary, destination, overwrite=True)
+    assert destination.read_bytes() == "词典\n输入法\n".encode()

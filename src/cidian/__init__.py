@@ -109,11 +109,14 @@ def write_words(
         raise TypeError("dictionary must be a cidian.Dictionary")
 
     destination = Path(path).expanduser()
-    if destination.exists() and not overwrite:
-        raise FileExistsError(f"{destination} already exists; pass overwrite=True to replace it")
 
-    words = "\n".join(entry.word for entry in dictionary.entries)
-    destination.write_text(f"{words}\n" if words else "", encoding="utf-8")
+    try:
+        with destination.open("w" if overwrite else "x", encoding="utf-8", newline="\n") as file:
+            file.writelines(f"{entry.word}\n" for entry in dictionary.entries)
+    except FileExistsError:
+        raise FileExistsError(
+            f"{destination} already exists; pass overwrite=True to replace it"
+        ) from None
     return destination
 
 
