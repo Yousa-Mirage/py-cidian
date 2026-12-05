@@ -12,7 +12,7 @@ class _Metadata(TypedDict):
 
 class _Dictionary(TypedDict):
     metadata: _Metadata
-    entries: list[tuple[str, list[str], int | None]]
+    entries: list[tuple[str, tuple[str, ...], int | None]]
     format: str
 
 def parse_bytes(data: bytes, format: str) -> _Dictionary: ...

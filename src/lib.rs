@@ -33,7 +33,8 @@ fn dictionary_to_dict(
 
     let entries = PyList::empty(py);
     for entry in dictionary.entries {
-        entries.append((entry.word, entry.code, entry.weight))?;
+        // A tuple code spares Python from copying every list into the tuple `Entry` expects.
+        entries.append((entry.word, PyTuple::new(py, entry.code)?, entry.weight))?;
     }
 
     let result = PyDict::new(py);

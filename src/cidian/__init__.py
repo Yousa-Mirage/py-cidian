@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
+from itertools import starmap
 from os import PathLike
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -90,9 +91,7 @@ def _dictionary_from_raw(raw: _Dictionary) -> Dictionary:
             description=raw_metadata["description"],
             extra=dict(raw_metadata["extra"]),
         ),
-        entries=tuple(
-            Entry(word=word, code=tuple(code), weight=weight) for word, code, weight in raw["entries"]
-        ),
+        entries=tuple(starmap(Entry, raw["entries"])),
         format=raw["format"],
     )
 
