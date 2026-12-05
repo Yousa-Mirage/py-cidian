@@ -12,7 +12,10 @@ fn parse_bytes(py: Python<'_>, data: &[u8], format: &str) -> PyResult<Py<PyDict>
     let format = format
         .parse::<Format>()
         .map_err(|error| PyValueError::new_err(error.to_string()))?;
-    let dictionary = cidian_core::parse(data, format)
+
+    // Parsing touches no Python objects, and `bytes` is immutable, so other threads may run.
+    let dictionary = py
+        .detach(|| cidian_core::parse(data, format))
         .map_err(|error| CidianError::new_err(error.to_string()))?;
     dictionary_to_dict(py, dictionary, format)
 }
