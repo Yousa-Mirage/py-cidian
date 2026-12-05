@@ -6,14 +6,12 @@ from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from os import PathLike
 from pathlib import Path
-from typing import TYPE_CHECKING, Final
+from typing import TYPE_CHECKING
 
-from ._core import CidianError, parse_bytes, parse_file
+from ._core import SUPPORTED_FORMATS, CidianError, parse_bytes, parse_file
 
 if TYPE_CHECKING:
     from ._core import _Dictionary
-
-SUPPORTED_FORMATS: Final = ("scel", "qcel", "qpyd", "bdict", "bcd")
 
 
 @dataclass(frozen=True, slots=True)

@@ -1,4 +1,6 @@
-from typing import TypedDict
+from typing import Final, TypedDict
+
+SUPPORTED_FORMATS: Final[tuple[str, ...]]
 
 class CidianError(Exception): ...
 
