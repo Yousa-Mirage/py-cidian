@@ -65,6 +65,16 @@ def test_real_scel_dictionary_can_be_read_from_path_and_bytes() -> None:
     assert from_path.entries[-1] == Entry("左中炮", ("zuo", "zhong", "pao"), 1679)
 
 
+def test_dictionaries_are_hashable() -> None:
+    source = FIXTURES / "xiangqi.scel"
+
+    from_path = read_cidian(source)
+    from_bytes = load_cidian(source.read_bytes(), format="scel")
+
+    assert hash(from_path) == hash(from_bytes)
+    assert len({from_path, from_bytes}) == 1
+
+
 def test_read_cidian_normalizes_an_explicit_format(tmp_path: Path) -> None:
     source = tmp_path / "dictionary.bin"
     source.write_bytes(b"")

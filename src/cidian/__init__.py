@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import starmap
 from os import PathLike
 from pathlib import Path
@@ -22,7 +22,7 @@ class Metadata:
     name: str | None
     category: str | None
     description: str | None
-    extra: Mapping[str, str]
+    extra: Mapping[str, str] = field(hash=False)
 
 
 @dataclass(frozen=True, slots=True)
