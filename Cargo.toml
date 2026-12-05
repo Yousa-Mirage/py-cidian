@@ -6,7 +6,6 @@ rust-version = "1.85"
 publish = false
 description = "Python bindings for cidian-rs"
 readme = "README.md"
-homepage = "https://github.com/Yousa-Mirage/py-cidian"
 repository = "https://github.com/Yousa-Mirage/py-cidian"
 license = "MIT"
 include = [
