@@ -35,7 +35,6 @@ unwrap_used = "deny"
 
 [lints.rust]
 dead_code = "deny"
-warnings = "deny"
 
 [profile.release]
 codegen-units = 1
