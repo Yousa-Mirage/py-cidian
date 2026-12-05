@@ -81,6 +81,15 @@ def test_read_cidian_rejects_an_unknown_extension(tmp_path: Path) -> None:
         read_cidian(source)
 
 
+def test_read_cidian_raises_os_errors_for_missing_files(tmp_path: Path) -> None:
+    source = tmp_path / "missing.scel"
+
+    with pytest.raises(FileNotFoundError) as error:
+        read_cidian(source)
+
+    assert error.value.filename == str(source)
+
+
 def test_load_cidian_normalizes_an_explicit_format() -> None:
     with pytest.raises(CidianError, match="SCEL"):
         load_cidian(b"", format=".SCEL")

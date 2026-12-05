@@ -6,17 +6,6 @@ use pyo3::types::{PyDict, PyList, PyModule, PyTuple};
 
 create_exception!(_core, CidianError, PyException);
 
-/// Parse a supported dictionary file and return a Python-friendly data model.
-#[pyfunction]
-fn parse_file(py: Python<'_>, path: &str, format: &str) -> PyResult<Py<PyDict>> {
-    let format = format
-        .parse::<Format>()
-        .map_err(|error| PyValueError::new_err(error.to_string()))?;
-    let dictionary = cidian_core::parse_file(path, format)
-        .map_err(|error| CidianError::new_err(error.to_string()))?;
-    dictionary_to_dict(py, dictionary, format)
-}
-
 /// Parse supported dictionary data and return a Python-friendly data model.
 #[pyfunction]
 fn parse_bytes(py: Python<'_>, data: &[u8], format: &str) -> PyResult<Py<PyDict>> {
@@ -58,6 +47,5 @@ fn _core(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add("SUPPORTED_FORMATS", formats)?;
     module.add("CidianError", module.py().get_type::<CidianError>())?;
     module.add_function(wrap_pyfunction!(parse_bytes, module)?)?;
-    module.add_function(wrap_pyfunction!(parse_file, module)?)?;
     Ok(())
 }

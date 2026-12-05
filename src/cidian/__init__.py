@@ -8,7 +8,7 @@ from os import PathLike
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from ._core import SUPPORTED_FORMATS, CidianError, parse_bytes, parse_file
+from ._core import SUPPORTED_FORMATS, CidianError, parse_bytes
 
 if TYPE_CHECKING:
     from ._core import _Dictionary
@@ -63,7 +63,7 @@ def read_cidian(path: str | PathLike[str], *, format: str | None = None) -> Dict
 
     source = Path(path).expanduser()
     selected_format = _normalize_format(format, source)
-    return _dictionary_from_raw(parse_file(str(source), selected_format))
+    return _dictionary_from_raw(parse_bytes(source.read_bytes(), selected_format))
 
 
 def load_cidian(data: bytes, *, format: str) -> Dictionary:
