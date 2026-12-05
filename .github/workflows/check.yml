@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -34,16 +34,16 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
 
-      - name: Check Python formatting
-        run: uv run ruff format --check .
+      - name: Check Python format with Ruff
+        run: uv run ruff format . --check
 
-      - name: Lint Python
+      - name: Lint Python with Ruff
         run: uv run ruff check .
 
-      - name: Type-check Python
+      - name: Check type hints with Ty
         run: uv run ty check .
 
-      - name: Check Rust formatting
+      - name: Check Rust format
         run: cargo fmt --all --check
 
       - name: Lint Rust
@@ -58,7 +58,7 @@ jobs:
         python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Install uv and Python ${{ matrix.python-version }}
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -83,7 +83,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
