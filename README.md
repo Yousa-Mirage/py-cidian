@@ -126,10 +126,8 @@ write_words(dictionary, "words.txt", overwrite=True)
 
 ## 致谢
 
-- 感谢 nopdan 的[输入法词库解析系列文章](https://nopdan.com/series/lexicon/)以及
-  [nopdan/rose](https://github.com/nopdan/rose) 蔷薇词库转换库；`cidian-rs` 的开发大量参考了这些资料。
+- 感谢 nopdan 的[输入法词库解析系列文章](https://nopdan.com/series/lexicon/)以及 [nopdan/rose](https://github.com/nopdan/rose) 蔷薇词库转换库；`cidian-rs` 的开发大量参考了这些资料。
 - 感谢 qinwf/cidian 项目提供开发动机。
-- `py-cidian` 的公开 API 和文档结构参考了 [`r-cidian`](https://github.com/Yousa-Mirage/r-cidian)。
 - Python 绑定使用 [PyO3](https://github.com/PyO3/pyo3) 实现。
 
 ## 许可证
